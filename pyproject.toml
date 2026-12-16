@@ -1,0 +1,14 @@
+[project]
+name = "django-asgi-realtime-demo-chat"
+version = "0.1.0"
+description = "Chat with rooms, private rooms and presence, built with django-asgi-realtime"
+requires-python = ">=3.12"
+dependencies = [
+    "django-asgi-realtime[server]>=1.1.1",
+]
+
+[tool.ruff]
+exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

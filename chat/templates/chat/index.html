@@ -1,0 +1,56 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Chat</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <nav>
+        {% for room in rooms %}
+            <a href="{% url 'room' room %}">#{{ room }}</a>
+        {% endfor %}
+        {% for user in users %}
+            <a href="{% url 'private' user.username %}">@{{ user.username }}</a>
+        {% endfor %}
+    </nav>
+    <p id="online">Connecting...</p>
+    <ul id="messages"></ul>
+    <form id="form">
+        <input id="text" autocomplete="off" placeholder="Write a message" required>
+        <button>Send</button>
+    </form>
+
+    {{ topic|json_script:"topic" }}
+    <script type="module">
+        import { Realtime } from "{% static 'django_asgi_realtime/realtime.js' %}";
+
+        const topic = JSON.parse(document.querySelector("#topic").textContent);
+        const messages = document.querySelector("#messages");
+        const online = document.querySelector("#online");
+        const form = document.querySelector("#form");
+        const text = document.querySelector("#text");
+
+        const realtime = new Realtime("/realtime/");
+
+        const chat = realtime.subscribe(topic, {
+            onMessage: (data) => {
+                const item = document.createElement("li");
+                item.textContent = `${data.name}: ${data.text}`;
+                messages.append(item);
+            },
+            onPresence: (users) => {
+                const names = users.map((user) => user.metas[0].username);
+                online.textContent = `Online: ${names.join(", ")}`;
+            },
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            await chat.publish({ text: text.value });
+            text.value = "";
+        });
+    </script>
+</body>
+</html>
