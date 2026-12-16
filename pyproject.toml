@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Chat with rooms, private rooms and presence, built with django-asgi-realtime"
 requires-python = ">=3.12"
 dependencies = [
-    "django-asgi-realtime[server]>=1.1.1",
+    "django-asgi-realtime[server]>=1.2.0",
 ]
 
 [tool.ruff]

@@ -49,14 +49,14 @@ wheels = [
 
 [[package]]
 name = "django-asgi-realtime"
-version = "1.1.1"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4f/e3/edabbbfac63560624b968b7c8b040c6d94b3339edabd7dc7a23fc5a1c7ca/django_asgi_realtime-1.1.1.tar.gz", hash = "sha256:b6813825ff18afefe3fbf0668c18578ea4f21beca6f8592b640346ed640830f1", size = 102909, upload-time = "2026-12-16T08:38:47.652Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/f0/4fffd46d24693a022e1cb34aec8fe30818eb897a2e5a62af97011375dae8/django_asgi_realtime-1.2.0.tar.gz", hash = "sha256:f4aa5ba7c4a8b04654c2a922837f0745e0d5036b5e0753ac07ddad388ada199b", size = 112459, upload-time = "2026-12-16T09:04:38.456Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/24/69/983c1639372ef491ba557539e27bbf97002daa9a45a1b0f0a50d80ba5abb/django_asgi_realtime-1.1.1-py3-none-any.whl", hash = "sha256:d439309786f603d9c667ce82a7453872fb73579112bb27056db672f73ac27d90", size = 76549, upload-time = "2026-12-16T08:38:46.539Z" },
+    { url = "https://files.pythonhosted.org/packages/97/d4/60ddbda70bdce008be94c78a0a0fdb0f76ac9c4ff7dd04e7e1f503e230c1/django_asgi_realtime-1.2.0-py3-none-any.whl", hash = "sha256:cc29ead0bb8d688d0fe7eca50b9be0686411e18781c6d4f1ff312be951452454", size = 81131, upload-time = "2026-12-16T09:04:37.12Z" },
 ]
 
 [package.optional-dependencies]
@@ -73,7 +73,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "django-asgi-realtime", extras = ["server"], specifier = ">=1.1.1" }]
+requires-dist = [{ name = "django-asgi-realtime", extras = ["server"], specifier = ">=1.2.0" }]
 
 [[package]]
 name = "h11"
